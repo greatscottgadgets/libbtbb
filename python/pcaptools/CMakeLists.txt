@@ -23,6 +23,9 @@ set(DEPS        ${CMAKE_CURRENT_SOURCE_DIR}/pcapdump/__init__.py
                 ${CMAKE_CURRENT_SOURCE_DIR}/pcapdump/pcapdump.py)
 set(OUTPUT      ${CMAKE_CURRENT_BINARY_DIR}/build)
 
+# libbtbb's version (lib/CMakeLists.txt); setup.py.in requires a non-empty
+# version, and setuptools rejects an empty one.
+set(PACKAGE_VERSION "1.0")
 configure_file(${SETUP_PY_IN} ${SETUP_PY})
 
 add_custom_command(OUTPUT ${OUTPUT}/timestamp
